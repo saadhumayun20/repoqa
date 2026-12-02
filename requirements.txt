@@ -1,0 +1,11 @@
+# Python 3.12+ (developed on 3.13)
+numpy==2.5.5
+torch==2.15.0
+# jina-embeddings-v2 remote code breaks on transformers>=4.52 (removed helper); keep these pinned
+transformers==4.51.3
+tokenizers==0.21.4
+sentence-transformers==5.7.0
+anthropic==2.16.0
+streamlit==1.68.0
+scikit-learn==1.9.1
+pytest==9.2.0
