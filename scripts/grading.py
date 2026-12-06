@@ -1,0 +1,98 @@
+"""Blind hand-grading sheets, and the agreement / score report once they are filled in.
+
+  python scripts/grading.py make     # artifacts/grading/{shared_saad,shared_manit,saad,manit}.csv + key.json
+  python scripts/grading.py report   # weighted kappa on the shared 30, then scores per setup
+
+Each sheet is shuffled and hides the setup. Fill the `score` column with 0, 1 or 2:
+2 = every key point and nothing wrong; 1 = some key points or one minor error; 0 = wrong or missing.
+For the shared 30, resolve disagreements together and write the agreed score in `final`.
+"""
+import csv
+import json
+import random
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from repoqa.pipeline import ART  # noqa: E402
+from repoqa.repos import REPOS, ROOT  # noqa: E402
+from repoqa.schema import Question, read_jsonl  # noqa: E402
+from repoqa.stats import weighted_kappa  # noqa: E402
+
+SETUPS = ["closed-book", "window+hybrid", "ast+hybrid+graph"]
+DIR = ART / "grading"
+N_SHARED = 30
+FIELDS = ["item", "question", "key_points", "answer", "score", "notes"]
+
+
+def make():
+    qs = {q.qid: q for r in REPOS for q in read_jsonl(ROOT / "data" / "questions" / f"{r}.jsonl", Question)}
+    items = []
+    for s in SETUPS:
+        for line in (ART / "answers" / f"{s}.jsonl").read_text().splitlines():
+            a = json.loads(line)
+            items.append({"qid": a["qid"], "setup": s, "answer": a["text"]})
+    if len(items) != 3 * len(qs):
+        sys.exit(f"expected {3 * len(qs)} answers, found {len(items)}; run scripts/answer.py first")
+    rng = random.Random(0)
+    rng.shuffle(items)
+    for i, it in enumerate(items):
+        it["item"] = f"A{i + 1:03d}"
+    shared, rest = items[:N_SHARED], items[N_SHARED:]
+    half = len(rest) // 2
+    DIR.mkdir(parents=True, exist_ok=True)
+
+    def write(name, rows):
+        with (DIR / f"{name}.csv").open("w", newline="") as f:
+            w = csv.DictWriter(f, FIELDS + (["final"] if name.startswith("shared") else []))
+            w.writeheader()
+            for it in rows:
+                q = qs[it["qid"]]
+                w.writerow({"item": it["item"], "question": q.question,
+                            "key_points": "\n".join(f"- {k}" for k in q.key_points),
+                            "answer": it["answer"], "score": "", "notes": ""})
+
+    write("shared_saad", shared)
+    write("shared_manit", shared)
+    write("saad", rest[:half])
+    write("manit", rest[half:])
+    (DIR / "key.json").write_text(json.dumps({it["item"]: [it["qid"], it["setup"]] for it in items}, indent=1))
+    print(f"wrote {DIR}: 30 shared items for both graders, {half} for saad, {len(rest) - half} for manit")
+
+
+def read(name):
+    with (DIR / f"{name}.csv").open() as f:
+        return list(csv.DictReader(f))
+
+
+def report():
+    key = json.loads((DIR / "key.json").read_text())
+    a, b = read("shared_saad"), read("shared_manit")
+    sa = {r["item"]: int(r["score"]) for r in a}
+    sb = {r["item"]: int(r["score"]) for r in b}
+    items = sorted(sa)
+    print(f"quadratic-weighted kappa on {len(items)} shared answers: "
+          f"{weighted_kappa([sa[i] for i in items], [sb[i] for i in items]):.3f}")
+    final = {r["item"]: int(r["final"] or r["score"]) for r in a}
+    for name in ("saad", "manit"):
+        final.update({r["item"]: int(r["score"]) for r in read(name)})
+    answers = {}
+    for s in SETUPS:
+        for line in (ART / "answers" / f"{s}.jsonl").read_text().splitlines():
+            x = json.loads(line)
+            answers[(x["qid"], s)] = x
+    by = defaultdict(list)
+    for item, (qid, s) in key.items():
+        by[s].append((final[item], answers[(qid, s)]))
+    print("\n| setup | n | mean score | share 2 | grounded | on target | unfinished |\n| --- | --- | --- | --- | --- | --- | --- |")
+    for s in SETUPS:
+        rows = by[s]
+        n = len(rows)
+        print(f"| `{s}` | {n} | {sum(x for x, _ in rows) / n:.2f} | {sum(x == 2 for x, _ in rows) / n:.0%} "
+              f"| {sum(a['grounded'] for _, a in rows) / n:.0%} | {sum(a['on_target'] for _, a in rows) / n:.0%} "
+              f"| {sum(not a['finished'] for _, a in rows)} |")
+
+
+if __name__ == "__main__":
+    {"make": make, "report": report}[sys.argv[1]]()
