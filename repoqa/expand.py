@@ -66,7 +66,7 @@ def make_expander_from(table, edges, chunks: list[Chunk]):
         else:
             rescaled = {cid: (s - lo) / (hi - lo) for cid, s, _ in ranked}
 
-        best: dict[str, tuple[float, str]] = {cid: (s, src) for cid, s, src in ranked}
+        best: dict[str, tuple[float, str]] = {cid: (rescaled[cid], src) for cid, s, src in ranked}
 
         seeds = [(cid, rescaled[cid]) for cid, _, _ in ranked
                  if by_id.get(cid) is not None and by_id[cid].symbol][:K_E]
