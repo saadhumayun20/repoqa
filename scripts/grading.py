@@ -1,13 +1,15 @@
 """Blind hand-grading sheets, and the agreement / score report once they are filled in.
 
-  python scripts/grading.py make     # artifacts/grading/{shared_saad,shared_manit,saad,manit}.csv + key.json
+  python scripts/grading.py make     # artifacts/grading/{shared_saad,shared_manit,saad,manit}.{csv,html} + key.json
   python scripts/grading.py report   # weighted kappa on the shared 30, then scores per setup
 
-Each sheet is shuffled and hides the setup. Fill the `score` column with 0, 1 or 2:
+Each sheet is shuffled and hides the setup. Read the items in the .html file (question, key points,
+answer, and the gold code at the pinned commit); type scores into the .csv. Fill `score` with 0, 1 or 2:
 2 = every key point and nothing wrong; 1 = some key points or one minor error; 0 = wrong or missing.
 For the shared 30, resolve disagreements together and write the agreed score in `final`.
 """
 import csv
+import html
 import json
 import random
 import sys
@@ -16,14 +18,42 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from repoqa.pipeline import ART  # noqa: E402
-from repoqa.repos import REPOS, ROOT  # noqa: E402
+from repoqa.repos import REPOS, ROOT, read_lines  # noqa: E402
 from repoqa.schema import Question, read_jsonl  # noqa: E402
 from repoqa.stats import weighted_kappa  # noqa: E402
 
 SETUPS = ["closed-book", "window+hybrid", "ast+hybrid+graph"]
 DIR = ART / "grading"
 N_SHARED = 30
-FIELDS = ["item", "question", "key_points", "answer", "score", "notes"]
+FIELDS = ["item", "score", "notes", "question"]
+
+
+def gold_code(q: Question) -> str:
+    """The gold spans as numbered source lines, one block per span."""
+    out = []
+    for path, a, b in q.gold:
+        lines = read_lines(q.repo, path)
+        body = "".join(f"{n:>5}  {lines[n - 1]}" for n in range(a, b + 1))
+        out.append(f"# {path}:{a}-{b}\n{body}")
+    return "\n".join(out)
+
+
+def render_html(name: str, rows: list[dict], qs: dict) -> str:
+    e = html.escape
+    parts = [f"<!DOCTYPE html><meta charset=utf-8><title>{e(name)}</title><style>"
+             "body{font:15px/1.5 system-ui;max-width:960px;margin:2em auto;padding:0 1em}"
+             "section{border-top:2px solid #888;padding:1em 0}pre{white-space:pre-wrap;background:#f4f4f4;padding:.8em}"
+             "code{font-size:13px}.k{background:#eef6ee;padding:.5em 1em}</style>",
+             f"<h1>{e(name)}: {len(rows)} items</h1><p>Score 2 = every key point and nothing wrong; "
+             "1 = some key points or one minor error; 0 = wrong or missing. Type scores into "
+             f"<b>{e(name)}.csv</b>.</p>"]
+    for it in rows:
+        q = qs[it["qid"]]
+        kp = "".join(f"<li>{e(k)}</li>" for k in q.key_points)
+        parts.append(f"<section id={it['item']}><h2>{it['item']}</h2><p><b>Question:</b> {e(q.question)}</p>"
+                     f"<div class=k><b>Key points</b><ul>{kp}</ul></div><h3>Answer</h3><pre>{e(it['answer'])}</pre>"
+                     f"<details><summary>Gold code</summary><pre><code>{e(gold_code(q))}</code></pre></details></section>")
+    return "".join(parts)
 
 
 def make():
@@ -48,10 +78,8 @@ def make():
             w = csv.DictWriter(f, FIELDS + (["final"] if name.startswith("shared") else []))
             w.writeheader()
             for it in rows:
-                q = qs[it["qid"]]
-                w.writerow({"item": it["item"], "question": q.question,
-                            "key_points": "\n".join(f"- {k}" for k in q.key_points),
-                            "answer": it["answer"], "score": "", "notes": ""})
+                w.writerow({"item": it["item"], "score": "", "notes": "", "question": qs[it["qid"]].question})
+        (DIR / f"{name}.html").write_text(render_html(name, rows, qs))
 
     write("shared_saad", shared)
     write("shared_manit", shared)
