@@ -1,0 +1,46 @@
+item,score,notes,question
+A031,1,"All 3 points, but says _AppCtxGlobals has no __getattr__; gold ctx.py:52-56 shows it does",What happens if I read an attribute from g that was never set?
+A032,1,Misses Origin check (only Referer) and handler calling process_view before the view,"How does Django reject a POST that lacks a valid CSRF token, and how can a single view opt out of that check?"
+A033,2,"All 4 points, nothing wrong",What does Flask do when a view returns a tuple instead of a response object?
+A034,2,"All 3 points; extras (pop, in, RuntimeError) correct",What happens if I read an attribute from g that was never set?
+A035,1,Points 3-4 strong; never says handler runs process_view before view; decorator/wrapper not shown. Borderline 2,"How does Django reject a POST that lacks a valid CSRF token, and how can a single view opt out of that check?"
+A036,1,Missing: modified empty session gets its cookie deleted,"If a request doesn't change the session, does Flask still send the session cookie back?"
+A037,2,All 3 points incl. cookie deletion,"If a request doesn't change the session, does Flask still send the session cookie back?"
+A038,2,All 3 points; extras match docstring,"When I call Config.from_object, which attributes of the object end up in the config?"
+A039,2,All 4 points; hedged but accurate,How does get_object_or_404 end up producing a 404 response when nothing matches?
+A040,1,Never states the 400 response (says can't confirm status),What happens when a request arrives with a Host header that isn't on the allowed list?
+A041,2,All points; gives the 400 (hedged). Borderline 1: doesn't tie it to SuspiciousOperation,What happens when a request arrives with a Host header that isn't on the allowed list?
+A042,2,All 3 points; loop order matches _find_error_handler,"If several error handlers could match an exception, which one does Flask pick?"
+A043,1,"All 3 points, but ManagementUtility doesn't use setdefault (--settings is a plain assignment)","Where is DJANGO_SETTINGS_MODULE read, and what happens if it isn't set?"
+A044,1,"Says flask/app.py not sansio/app.py; TRAP_BAD_REQUEST_ERRORS defaults to None, not debug",Where does Flask decide that an HTTP error raised in a view should propagate as a normal exception instead of going to the error handlers?
+A045,1,Uses ctx.auto_pop (gold: ctx.pop); no blueprint-then-app order; no app ctx pop,"How do teardown functions get run at the end of a request, even when the view raised an error?"
+A046,1,Missing lazy load / DB fetch of unexpired row; drifts into auth,How is a user's session loaded for a request and saved back along with its cookie?
+A047,2,All 3 points incl. fallbacks and current key last,"Where does Flask build the object that signs the session cookie, and what happens if no secret key is set?"
+A048,1,"Skips set_urlconf, resolve_request, request.urlconf, request.resolver_match","When a request reaches a Django app over WSGI, how does Django find and call the right view?"
+A049,2,All 4 points,"Where does redirect() decide whether its argument is a model, a view name or a plain URL?"
+A050,2,All 4 points,Where does Django discover the custom management commands that installed apps provide?
+A051,1,"No logging in send_robust; doesn't say send also returns (receiver, response) pairs",What is the difference between Signal.send and Signal.send_robust when a receiver raises an error?
+A052,1,Precedence backwards (says later apps win); no settings-not-configured case; no skipping packages. Borderline 0,Where does Django discover the custom management commands that installed apps provide?
+A053,1,Missing PROVIDE_AUTOMATIC_OPTIONS logic (excerpt cut off),"If I register a route without listing any HTTP methods, where does Flask decide which methods it accepts and whether OPTIONS is added?"
+A054,2,All 4 points,What does Flask do when a view returns a tuple instead of a response object?
+A055,2,All 3 points with exact OPTIONS condition,"If I register a route without listing any HTTP methods, where does Flask decide which methods it accepts and whether OPTIONS is added?"
+A056,1,No SECRET_KEY_FALLBACKS or key ordering,"Where does Flask build the object that signs the session cookie, and what happens if no secret key is set?"
+A057,1,OPTIONS condition omits PROVIDE_AUTOMATIC_OPTIONS config,"If I register a route without listing any HTTP methods, where does Flask decide which methods it accepts and whether OPTIONS is added?"
+A058,1,"Only point 1; no field clean steps, form clean/_post_clean order or add_error. Borderline 0","What runs, and in what order, when I call is_valid() on a form?"
+A059,2,All 3 points,Where does MethodView work out which HTTP methods a class-based view supports?
+A060,2,"All 4 points, but full_dispatch_request step reconstructed not shown. Borderline 1","When a view raises an exception, how does Flask turn it into an error response?"
+A061,2,All 4 points; doesn't name FileSystemLoader/None but describes the loader on template_folder,How does render_template find a template file when a blueprint has its own templates folder?
+A062,2,All 4 points; merge step stated as inference but correct. Borderline 1,How does a function registered with a blueprint's before_request end up running before that blueprint's views?
+A063,1,Missing context push calling open_session/null fallback and process_response skipping null session,How is the session cookie read at the start of a request and written back at the end?
+A064,2,All 4 points; merge step given as background. Borderline 1,How does a function registered with a blueprint's before_request end up running before that blueprint's views?
+A065,2,All 3 points,"If I chain several filters on a queryset, when does the database actually get queried?"
+A066,2,All 4 points; app ctx pop only in its Missing note. Borderline 1,"How do teardown functions get run at the end of a request, even when the view raised an error?"
+A067,1,No convert_exception_to_response -> response_for_exception; no got_request_exception signal,"When a view raises an unexpected exception, how does Django turn it into an error response?"
+A068,2,All 4 points,"When a request comes in, how does Flask find and call the right view function?"
+A069,2,All 4 points; omits 'unless raw or force_update' on default-pk shortcut (minor),"When I save a model instance, how does Django decide between running an UPDATE and an INSERT?"
+A070,2,"All 3 points; its verify pointer names scaffold.py (it's sansio/app.py), not a key point","If several error handlers could match an exception, which one does Flask pick?"
+A071,1,Describes pre-2.0 deferred mechanism; gold stores under None and merges via _merge_blueprint_funcs,How does a function registered with a blueprint's before_request end up running before that blueprint's views?
+A072,2,All 3 points,"When I call Config.from_object, which attributes of the object end up in the config?"
+A073,2,All 4 points,How does a route defined on a blueprint end up with the blueprint's URL prefix and an endpoint name like 'admin.index'?
+A074,2,All 3 points,Where does Django work out which installed apps' template folders to search?
+A075,1,reverse() namespace walk only inferred; NoReverseMatch not mentioned,How does a namespaced URL name like 'polls:detail' get turned back into a path when the app's URLs were included from another module?

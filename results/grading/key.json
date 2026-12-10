@@ -1,0 +1,482 @@
+{
+ "A001": [
+  "flask-l-04",
+  "window+hybrid"
+ ],
+ "A002": [
+  "django-x-04",
+  "ast+hybrid+graph"
+ ],
+ "A003": [
+  "flask-l-06",
+  "ast+hybrid+graph"
+ ],
+ "A004": [
+  "flask-x-04",
+  "closed-book"
+ ],
+ "A005": [
+  "django-e-04",
+  "ast+hybrid+graph"
+ ],
+ "A006": [
+  "flask-l-06",
+  "window+hybrid"
+ ],
+ "A007": [
+  "django-e-06",
+  "window+hybrid"
+ ],
+ "A008": [
+  "django-x-03",
+  "closed-book"
+ ],
+ "A009": [
+  "django-e-03",
+  "closed-book"
+ ],
+ "A010": [
+  "django-x-06",
+  "closed-book"
+ ],
+ "A011": [
+  "flask-x-08",
+  "window+hybrid"
+ ],
+ "A012": [
+  "django-e-02",
+  "window+hybrid"
+ ],
+ "A013": [
+  "django-x-04",
+  "closed-book"
+ ],
+ "A014": [
+  "django-x-08",
+  "window+hybrid"
+ ],
+ "A015": [
+  "django-l-02",
+  "window+hybrid"
+ ],
+ "A016": [
+  "flask-l-03",
+  "closed-book"
+ ],
+ "A017": [
+  "flask-x-06",
+  "ast+hybrid+graph"
+ ],
+ "A018": [
+  "django-e-02",
+  "closed-book"
+ ],
+ "A019": [
+  "flask-x-03",
+  "closed-book"
+ ],
+ "A020": [
+  "django-l-03",
+  "window+hybrid"
+ ],
+ "A021": [
+  "flask-e-01",
+  "closed-book"
+ ],
+ "A022": [
+  "django-x-08",
+  "ast+hybrid+graph"
+ ],
+ "A023": [
+  "flask-x-04",
+  "window+hybrid"
+ ],
+ "A024": [
+  "flask-x-05",
+  "ast+hybrid+graph"
+ ],
+ "A025": [
+  "flask-l-05",
+  "ast+hybrid+graph"
+ ],
+ "A026": [
+  "flask-x-05",
+  "window+hybrid"
+ ],
+ "A027": [
+  "flask-x-07",
+  "window+hybrid"
+ ],
+ "A028": [
+  "django-l-02",
+  "ast+hybrid+graph"
+ ],
+ "A029": [
+  "flask-x-01",
+  "ast+hybrid+graph"
+ ],
+ "A030": [
+  "django-l-04",
+  "closed-book"
+ ],
+ "A031": [
+  "flask-e-03",
+  "closed-book"
+ ],
+ "A032": [
+  "django-x-05",
+  "closed-book"
+ ],
+ "A033": [
+  "flask-e-01",
+  "window+hybrid"
+ ],
+ "A034": [
+  "flask-e-03",
+  "window+hybrid"
+ ],
+ "A035": [
+  "django-x-05",
+  "ast+hybrid+graph"
+ ],
+ "A036": [
+  "flask-e-06",
+  "ast+hybrid+graph"
+ ],
+ "A037": [
+  "flask-e-06",
+  "closed-book"
+ ],
+ "A038": [
+  "flask-e-05",
+  "window+hybrid"
+ ],
+ "A039": [
+  "django-x-02",
+  "closed-book"
+ ],
+ "A040": [
+  "django-e-05",
+  "ast+hybrid+graph"
+ ],
+ "A041": [
+  "django-e-05",
+  "window+hybrid"
+ ],
+ "A042": [
+  "flask-e-04",
+  "ast+hybrid+graph"
+ ],
+ "A043": [
+  "django-l-02",
+  "closed-book"
+ ],
+ "A044": [
+  "flask-l-06",
+  "closed-book"
+ ],
+ "A045": [
+  "flask-x-07",
+  "closed-book"
+ ],
+ "A046": [
+  "django-x-03",
+  "ast+hybrid+graph"
+ ],
+ "A047": [
+  "flask-l-02",
+  "ast+hybrid+graph"
+ ],
+ "A048": [
+  "django-x-01",
+  "closed-book"
+ ],
+ "A049": [
+  "django-l-05",
+  "ast+hybrid+graph"
+ ],
+ "A050": [
+  "django-l-01",
+  "ast+hybrid+graph"
+ ],
+ "A051": [
+  "django-e-01",
+  "closed-book"
+ ],
+ "A052": [
+  "django-l-01",
+  "closed-book"
+ ],
+ "A053": [
+  "flask-l-01",
+  "window+hybrid"
+ ],
+ "A054": [
+  "flask-e-01",
+  "ast+hybrid+graph"
+ ],
+ "A055": [
+  "flask-l-01",
+  "ast+hybrid+graph"
+ ],
+ "A056": [
+  "flask-l-02",
+  "closed-book"
+ ],
+ "A057": [
+  "flask-l-01",
+  "closed-book"
+ ],
+ "A058": [
+  "django-e-02",
+  "ast+hybrid+graph"
+ ],
+ "A059": [
+  "flask-l-05",
+  "window+hybrid"
+ ],
+ "A060": [
+  "flask-x-04",
+  "ast+hybrid+graph"
+ ],
+ "A061": [
+  "flask-x-05",
+  "closed-book"
+ ],
+ "A062": [
+  "flask-x-02",
+  "ast+hybrid+graph"
+ ],
+ "A063": [
+  "flask-x-03",
+  "ast+hybrid+graph"
+ ],
+ "A064": [
+  "flask-x-02",
+  "window+hybrid"
+ ],
+ "A065": [
+  "django-e-04",
+  "closed-book"
+ ],
+ "A066": [
+  "flask-x-07",
+  "ast+hybrid+graph"
+ ],
+ "A067": [
+  "django-x-04",
+  "window+hybrid"
+ ],
+ "A068": [
+  "flask-x-01",
+  "closed-book"
+ ],
+ "A069": [
+  "django-e-03",
+  "ast+hybrid+graph"
+ ],
+ "A070": [
+  "flask-e-04",
+  "closed-book"
+ ],
+ "A071": [
+  "flask-x-02",
+  "closed-book"
+ ],
+ "A072": [
+  "flask-e-05",
+  "ast+hybrid+graph"
+ ],
+ "A073": [
+  "flask-x-08",
+  "closed-book"
+ ],
+ "A074": [
+  "django-l-03",
+  "ast+hybrid+graph"
+ ],
+ "A075": [
+  "django-x-07",
+  "window+hybrid"
+ ],
+ "A076": [
+  "flask-l-03",
+  "window+hybrid"
+ ],
+ "A077": [
+  "django-l-06",
+  "ast+hybrid+graph"
+ ],
+ "A078": [
+  "django-e-03",
+  "window+hybrid"
+ ],
+ "A079": [
+  "django-x-07",
+  "closed-book"
+ ],
+ "A080": [
+  "django-l-05",
+  "window+hybrid"
+ ],
+ "A081": [
+  "flask-x-01",
+  "window+hybrid"
+ ],
+ "A082": [
+  "flask-l-02",
+  "window+hybrid"
+ ],
+ "A083": [
+  "django-x-06",
+  "ast+hybrid+graph"
+ ],
+ "A084": [
+  "flask-e-02",
+  "ast+hybrid+graph"
+ ],
+ "A085": [
+  "django-e-04",
+  "window+hybrid"
+ ],
+ "A086": [
+  "django-x-01",
+  "window+hybrid"
+ ],
+ "A087": [
+  "flask-x-03",
+  "window+hybrid"
+ ],
+ "A088": [
+  "flask-x-08",
+  "ast+hybrid+graph"
+ ],
+ "A089": [
+  "flask-e-02",
+  "closed-book"
+ ],
+ "A090": [
+  "django-l-04",
+  "ast+hybrid+graph"
+ ],
+ "A091": [
+  "django-l-06",
+  "closed-book"
+ ],
+ "A092": [
+  "flask-l-05",
+  "closed-book"
+ ],
+ "A093": [
+  "django-l-04",
+  "window+hybrid"
+ ],
+ "A094": [
+  "flask-e-03",
+  "ast+hybrid+graph"
+ ],
+ "A095": [
+  "django-e-01",
+  "window+hybrid"
+ ],
+ "A096": [
+  "django-e-05",
+  "closed-book"
+ ],
+ "A097": [
+  "django-l-06",
+  "window+hybrid"
+ ],
+ "A098": [
+  "flask-e-05",
+  "closed-book"
+ ],
+ "A099": [
+  "flask-l-03",
+  "ast+hybrid+graph"
+ ],
+ "A100": [
+  "django-x-02",
+  "ast+hybrid+graph"
+ ],
+ "A101": [
+  "django-l-03",
+  "closed-book"
+ ],
+ "A102": [
+  "flask-l-04",
+  "closed-book"
+ ],
+ "A103": [
+  "django-x-05",
+  "window+hybrid"
+ ],
+ "A104": [
+  "django-x-08",
+  "closed-book"
+ ],
+ "A105": [
+  "django-l-01",
+  "window+hybrid"
+ ],
+ "A106": [
+  "flask-x-06",
+  "window+hybrid"
+ ],
+ "A107": [
+  "django-x-02",
+  "window+hybrid"
+ ],
+ "A108": [
+  "django-l-05",
+  "closed-book"
+ ],
+ "A109": [
+  "django-x-07",
+  "ast+hybrid+graph"
+ ],
+ "A110": [
+  "django-x-01",
+  "ast+hybrid+graph"
+ ],
+ "A111": [
+  "flask-e-04",
+  "window+hybrid"
+ ],
+ "A112": [
+  "django-x-03",
+  "window+hybrid"
+ ],
+ "A113": [
+  "django-x-06",
+  "window+hybrid"
+ ],
+ "A114": [
+  "django-e-06",
+  "closed-book"
+ ],
+ "A115": [
+  "flask-x-06",
+  "closed-book"
+ ],
+ "A116": [
+  "flask-e-06",
+  "window+hybrid"
+ ],
+ "A117": [
+  "django-e-06",
+  "ast+hybrid+graph"
+ ],
+ "A118": [
+  "flask-l-04",
+  "ast+hybrid+graph"
+ ],
+ "A119": [
+  "flask-e-02",
+  "window+hybrid"
+ ],
+ "A120": [
+  "django-e-01",
+  "ast+hybrid+graph"
+ ]
+}

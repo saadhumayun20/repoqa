@@ -1,0 +1,46 @@
+item,score,notes,question
+A076,1,help mentions wsgi/app.py + NoAppException; ScriptInfo.load_app body / order not shown,"When I run the flask command without telling it where my app is, where does it look for one?"
+A077,2,"make_view_atomic, ATOMIC_REQUESTS wrap, async RuntimeError","If I configure the database to use one transaction per request, where does Django actually wrap the view?"
+A078,1,force_insert + UPDATE path ok; INSERT-on-no-match and raise-if-nothing-updated incomplete,"When I save a model instance, how does Django decide between running an UPDATE and an INSERT?"
+A079,1,from memory; mostly right but says include returns URLResolver (it's a tuple → path builds resolver),How does a namespaced URL name like 'polls:detail' get turned back into a path when the app's URLs were included from another module?
+A080,0,resolve_url body missing; only documents that redirect calls it,"Where does redirect() decide whether its argument is a model, a view name or a plain URL?"
+A081,1,preprocess + dispatch_request ok; missing wsgi_app push + URL match setting url_rule/view_args,"When a request comes in, how does Flask find and call the right view function?"
+A082,2,"get_signing_serializer, None if no secret, fallbacks then current key","Where does Flask build the object that signs the session cookie, and what happens if no secret key is set?"
+A083,2,"lazy user, get_user/backends, hash+fallback/flush, AnonymousUser",How does request.user get populated from the session?
+A084,2,"request vs app-context defaults, ValueError on _scheme+_external=False, force_external",How does url_for decide whether to build an absolute URL with scheme and host or just a path?
+A085,2,filter clones; _fetch_all + _result_cache; iter/len/bool inferred,"If I chain several filters on a queryset, when does the database actually get queried?"
+A086,1,view call path partial; WSGIHandler.__call__/get_response + resolve_request body missing,"When a request reaches a Django app over WSGI, how does Django find and call the right view?"
+A087,2,open_session verify/empty; save_session sign+set; null-session skip via docstring,How is the session cookie read at the start of a request and written back at the end?
+A088,2,"deferred record, setup-state prefix+endpoint, app.add_url_rule",How does a route defined on a blueprint end up with the blueprint's URL prefix and an endpoint name like 'admin.index'?
+A089,2,"from memory; covers defaults, ValueError, force_external",How does url_for decide whether to build an absolute URL with scheme and host or just a path?
+A090,2,"dispatch, http_method_names, 405 Allow","Where does a class-based view decide which method handles a GET or POST, and what if there isn't one?"
+A091,2,"from memory; make_view_atomic, ATOMIC_REQUESTS, async error","If I configure the database to use one transaction per request, where does Django actually wrap the view?"
+A092,0,wrong: claims MethodViewType metaclass; key point is __init_subclass__,Where does MethodView work out which HTTP methods a class-based view supports?
+A093,2,"dispatch, method lookup, http_method_not_allowed 405","Where does a class-based view decide which method handles a GET or POST, and what if there isn't one?"
+A094,2,__dict__ lookup → AttributeError; g.get default,What happens if I read an attribute from g that was never set?
+A095,2,"send propagates; send_robust catches/logs/returns err; both return (receiver, response) list",What is the difference between Signal.send and Signal.send_robust when a receiver raises an error?
+A096,2,"from memory; get_host/ALLOWED_HOSTS, debug localhost, DisallowedHost→400",What happens when a request arrives with a Host header that isn't on the allowed list?
+A097,2,make_view_atomic code shown; per-db wrap; async RuntimeError,"If I configure the database to use one transaction per request, where does Django actually wrap the view?"
+A098,2,"from memory; uppercase only, import_string, dir/getattr","When I call Config.from_object, which attributes of the object end up in the config?"
+A099,0,load_app / wsgi.py/app.py search not in excerpt; unanswered,"When I run the flask command without telling it where my app is, where does it look for one?"
+A100,1,get → DoesNotExist → Http404; response_for_exception/DEBUG 404 path incomplete,How does get_object_or_404 end up producing a 404 response when nothing matches?
+A101,2,from memory; get_app_template_dirs + app_directories + cache,Where does Django work out which installed apps' template folders to search?
+A102,2,"from memory; prefix, json.loads fallback, nested __","Where does Config.from_prefixed_env turn FLASK_ environment variables into config values, including nested keys?"
+A103,2,"process_view, csrf_exempt, safe methods/Origin/Referer, token match/_reject","How does Django reject a POST that lacks a valid CSRF token, and how can a single view opt out of that check?"
+A104,1,from memory; queues ok but says commit() runs hooks directly (should be set_autocommit flag),How does a callback passed to transaction.on_commit get run only after the outermost atomic block commits?
+A105,2,"get_commands, find_commands skip _/pkgs, settings.configured, reverse INSTALLED_APPS",Where does Django discover the custom management commands that installed apps provide?
+A106,2,delegates to provider.response; indent/compact; newline + response_class mimetype,How does jsonify build its response?
+A107,1,DoesNotExist→Http404; handler conversion to 404 response not shown,How does get_object_or_404 end up producing a 404 response when nothing matches?
+A108,2,from memory; resolve_url branches match key points,"Where does redirect() decide whether its argument is a model, a view name or a plain URL?"
+A109,2,"include tuple, path→URLResolver, reverse ':' walk, _reverse_with_prefix",How does a namespaced URL name like 'polls:detail' get turned back into a path when the app's URLs were included from another module?
+A110,2,"WSGIHandler.__call__, get_response/middleware, resolve_request, _get_response view call","When a request reaches a Django app over WSGI, how does Django find and call the right view?"
+A111,0,_find_error_handler body missing; precedence unanswered,"If several error handlers could match an exception, which one does Flask pick?"
+A112,1,middleware load/save/delete/status≥500 ok; uses signed-cookie load not DB unexpired-row detail,How is a user's session loaded for a request and saved back along with its cookie?
+A113,1,get_user/hash/AnonymousUser ok; AuthenticationMiddleware SimpleLazyObject not in excerpt,How does request.user get populated from the session?
+A114,1,from memory; no-by-default + Vary; empty-cookie delete missing,"If a view only reads the session and changes nothing, does Django still send the session cookie back?"
+A115,1,"from memory; vague provider path, no verified indent/mimetype details",How does jsonify build its response?
+A116,2,modified/SESSION_REFRESH; empty delete; Vary on access,"If a request doesn't change the session, does Flask still send the session cookie back?"
+A117,2,no by default; Vary; empty deletes; SESSION_SAVE_EVERY_REQUEST,"If a view only reads the session and changes nothing, does Django still send the session cookie back?"
+A118,2,"prefix strip, json.loads fallback, nested __ creating dicts","Where does Config.from_prefixed_env turn FLASK_ environment variables into config values, including nested keys?"
+A119,2,"request/app defaults, ValueError, force_external=_external",How does url_for decide whether to build an absolute URL with scheme and host or just a path?
+A120,2,send vs send_robust fully covered,What is the difference between Signal.send and Signal.send_robust when a receiver raises an error?
